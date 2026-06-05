@@ -8,40 +8,50 @@ function setup() {
   canvas.parent("sketch-holder");
 
   setupWaterLiliesBase();
-  setupSharedState(width, height);
   setupTimeMechanic();
-  setupPerlinMechanic();
-  setupAudioMechanic();
-  setupInputMechanic();
+
+  /*
+    Static base artwork mode:
+    Perlin, audio, and input setup calls are paused for now so the coded base
+    Water Lilies scene remains clean. Restore these later to re-enable interaction.
+  */
+  // setupSharedState(width, height);
+  // setupPerlinMechanic();
+  // setupAudioMechanic();
+  // setupInputMechanic();
 }
 
 function draw() {
-  updateTimeMechanic();
-  updatePerlinMechanic();
-  updateAudioMechanic();
-  updateInputMechanic();
-  updateRipples();
-
   drawWaterLiliesBase();
-  drawWaterSurface();
-  drawTimeAtmosphere();
-  drawLilies();
-  drawRipples();
-  drawAudioRipples();
-  drawInputHint();
+  updateTimeMechanic();
+  drawTimeLayer();
+
+  /*
+    Overlay and interaction mechanics are temporarily disabled.
+    Keep these calls here as a clear restore point for the next development stage.
+  */
+  // updatePerlinMechanic();
+  // updateAudioMechanic();
+  // updateInputMechanic();
+  // updateRipples();
+  // drawWaterSurface();
+  // drawLilies();
+  // drawRipples();
+  // drawAudioRipples();
+  // drawInputHint();
 }
 
 function windowResized() {
   resizeCanvas(windowWidth, windowHeight);
-  setupSharedState(width, height);
+  // setupSharedState(width, height);
 }
 
 function mousePressed() {
-  handleMousePressed();
+  // handleMousePressed();
 }
 
 function keyPressed() {
-  handleKeyPressed();
+  // handleKeyPressed();
 }
 
 function drawLilies() {
