@@ -3,21 +3,25 @@
   This is the only file that creates the canvas and defines setup() / draw().
 */
 
+function preload() {
+  preloadAudioMechanic();
+}
+
 function setup() {
   let canvas = createCanvas(windowWidth, windowHeight);
   canvas.parent("sketch-holder");
 
   setupWaterLiliesBase();
   setupTimeMechanic();
+  setupAudioMechanic();
 
   /*
     Static base artwork mode:
-    Perlin, audio, and input setup calls are paused for now so the coded base
+    Perlin and input setup calls are paused for now so the coded base
     Water Lilies scene remains clean. Restore these later to re-enable interaction.
   */
   // setupSharedState(width, height);
   // setupPerlinMechanic();
-  // setupAudioMechanic();
   // setupInputMechanic();
 }
 
@@ -25,19 +29,19 @@ function draw() {
   drawWaterLiliesBase();
   updateTimeMechanic();
   drawTimeLayer();
+  updateAudioMechanic();
+  drawAudioLayer();
 
   /*
-    Overlay and interaction mechanics are temporarily disabled.
+    Perlin and input mechanics are temporarily disabled.
     Keep these calls here as a clear restore point for the next development stage.
   */
   // updatePerlinMechanic();
-  // updateAudioMechanic();
   // updateInputMechanic();
   // updateRipples();
   // drawWaterSurface();
   // drawLilies();
   // drawRipples();
-  // drawAudioRipples();
   // drawInputHint();
 }
 
